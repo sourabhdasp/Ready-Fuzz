@@ -20,6 +20,18 @@
    limitations under the License.
 ```
 
+## Compatibility update for DynamoRIO 11.92.20811
+
+This copy updates the original WinAFL setup for the bundled Windows demo and
+DynamoRIO 11.92.20811. The compatibility changes reuse the existing named
+shared-memory mapping during client startup, fixing the `expected 'P', received
+'C'` startup failure observed in this setup. The demo target is exported so
+WinAFL can locate `test_target`.
+
+The Release build and bundled demo smoke test were verified on Windows with
+DynamoRIO 11.92.20811. This verification covers the bundled demo, not arbitrary
+targets.
+
 ## Background
 
 AFL is a popular fuzzing tool for coverage-guided fuzzing. The tool combines
